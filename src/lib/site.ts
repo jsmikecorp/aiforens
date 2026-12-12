@@ -9,7 +9,7 @@ export const SITE = {
   keywords: "AI 판독, AI 판별, AI 글 판독, AI 이미지 판별, AI 댓글 판독, 카카오톡 AI 판독",
   googleSiteVerification: "",
   naverSiteVerification: "",
-  adsenseClient: "",
+  adsenseClient: "ca-pub-6148439325789983",
   adsenseSlots: {
     top: "",
     inContent: "",
