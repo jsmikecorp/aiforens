@@ -12,7 +12,7 @@ const KIND_LABEL: Record<AnalysisInput["kind"], string> = {
 
 export function buildReport(input: AnalysisInput): Report {
   const prepared = preparePassage(input.passage);
-  const prose = analyzeProse(prepared.text);
+  const prose = analyzeProse(prepared.text, prepared.message);
   const prov = provenanceBundle(input.fields);
   const signals: Signal[] = [...prov.signals, ...prose.signals, ...(input.extraSignals ?? [])].sort(
     (a, b) => b.strength * b.weight - a.strength * a.weight,

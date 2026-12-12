@@ -49,7 +49,11 @@ const KO: Phrase[] = [
   { phrase: "그러므로", weight: 0.1, rare: false },
   { phrase: "이러한", weight: 0.06, rare: false },
   { phrase: "다양한", weight: 0.06, rare: false },
-  { phrase: "수 있습니다", weight: 0.06, rare: false },
+  { phrase: "하고자 합니다", weight: 1.55, rare: true },
+  { phrase: "정리해 드립니다", weight: 1.5, rare: true },
+  { phrase: "안내드립니다", weight: 1.35, rare: true },
+  { phrase: "아래와 같이", weight: 1.4, rare: true },
+  { phrase: "공유드립니다", weight: 1.35, rare: true },
 ];
 
 const EN: Phrase[] = [
@@ -76,13 +80,14 @@ const EN: Phrase[] = [
 export type Prepared = {
   text: string;
   note?: string;
+  message: boolean;
 };
 
 export function preparePassage(raw: string): Prepared {
   const stripped = raw.replace(/답글달기|답글\s*\d+|좋아요\s*\d*|싫어요\s*\d*|신고하기|공유하기|번역 보기|수정됨/g, "");
   const lines = stripped.replace(/\r/g, "").split("\n");
   const nonempty = lines.map((line) => line.trim()).filter(Boolean);
-  if (nonempty.length === 0) return { text: "" };
+  if (nonempty.length === 0) return { text: "", message: false };
 
   let kakao = 0;
   let colon = 0;
@@ -112,12 +117,22 @@ export function preparePassage(raw: string): Prepared {
     (kakao >= 3 && kakao / nonempty.length >= 0.3) ||
     (colon >= 4 && colon / nonempty.length >= 0.55);
 
-  if (!useChat) return { text: stripped.trim() };
+  const message = useChat || looksLikeMessage(useChat ? bodies : nonempty);
+
+  if (!useChat) return { text: stripped.trim(), message };
 
   return {
     text: bodies.join("\n"),
     note: "대화 형식이라서 이름과 시간 줄은 빼고, 말한 내용만 확인했습니다.",
+    message: true,
   };
+}
+
+function looksLikeMessage(lines: string[]): boolean {
+  if (lines.length < 3) return false;
+  const chars = lines.join("").replace(/\s/g, "").length;
+  if (chars < 40 || chars > 1400) return false;
+  return chars / lines.length <= 90;
 }
 
 export function segments(text: string): { text: string; analyzable: boolean }[] {
@@ -202,14 +217,14 @@ export function sufficiencyOf(text: string, sentenceCount: number): number {
   return clamp(byChar * 0.6 + bySentence * 0.4, 0, 1);
 }
 
-export function analyzeProse(text: string): {
+export function analyzeProse(text: string, message = false): {
   signals: Signal[];
   spans: Span[];
   sufficiency: number;
 } {
   const pieces = analyzablePieces(text);
   const long = pieces.filter((piece) => piece.length >= 4);
-  const sufficiency = sufficiencyOf(text, long.length);
+  let sufficiency = sufficiencyOf(text, long.length);
   const signals: Signal[] = [];
   const lexicon = phraseDensity(text, [...KO, ...EN]);
   const rareCount = lexicon.rareHits.length;
@@ -301,8 +316,10 @@ export function analyzeProse(text: string): {
     }
   }
 
+  const spoken = informalSignal(text, long);
+  const rewrite = rewrittenMessage(text, long, message, Boolean(spoken), rareCount, listLines);
   const concrete = text.match(/\d+\s*(원|만|시|분|개|명|장|호)|[가-힣]{2,10}(역|동|구청)|어제|오늘|내일|아까|다음 주|지난주/g)?.length ?? 0;
-  if (concrete >= 3 && rareCount < 2 && chars > 80) {
+  if (concrete >= 3 && rareCount < 2 && chars > 80 && !rewrite) {
     signals.push(
       signal(
         "concrete",
@@ -316,9 +333,9 @@ export function analyzeProse(text: string): {
     );
   }
 
-  const spoken = informalSignal(text, long);
   if (spoken) signals.push(spoken);
-  const polish = polishSignal(text, long, chars, concrete, Boolean(spoken));
+  if (rewrite) signals.push(rewrite);
+  const polish = polishSignal(text, long, chars, rewrite ? 0 : concrete, Boolean(spoken));
   if (polish) signals.push(polish);
 
   const scored = pieces.map((piece) => ({ piece, ...heatOf(piece) }));
@@ -329,7 +346,7 @@ export function analyzeProse(text: string): {
     .sort((a, b) => b.heat - a.heat)
     .slice(0, cap)
     .map((item) => item.piece);
-  if (polish && picked.length === 0) {
+  if ((polish || rewrite) && picked.length === 0) {
     for (const piece of long) {
       if (picked.length >= cap) break;
       if (piece.length >= 16 && endingOf(piece) === "formal") picked.push(piece);
@@ -348,7 +365,44 @@ export function analyzeProse(text: string): {
     };
   });
 
+  if (rewrite && rewrite.strength >= 0.8) sufficiency = Math.max(sufficiency, 0.74);
+
   return { signals, spans, sufficiency };
+}
+
+function rewrittenMessage(
+  text: string,
+  pieces: string[],
+  message: boolean,
+  spoken: boolean,
+  rareCount: number,
+  listLines: number,
+): Signal | null {
+  if (!message || spoken || pieces.length < 3) return null;
+  const endings = pieces.filter((piece) => piece.length >= 6).map(endingOf);
+  const known = endings.filter((item) => item !== "other");
+  const formalRatio = known.length === 0 ? 0 : known.filter((item) => item === "formal").length / known.length;
+  const yoRatio = known.length === 0 ? 0 : known.filter((item) => item === "yo").length / known.length;
+  const tidy = known.length >= 3 && (formalRatio >= 0.6 || yoRatio >= 0.75);
+  const cv = coefficient(pieces.map((piece) => piece.length));
+  const system = ["첫째", "둘째", "셋째", "정리하면", "결론적으로", "종합하면", "요약하면", "다음과 같습니다", "아래와 같이", "하고자 합니다", "정리해 드립니다", "도움이 될"].filter(
+    (phrase) => text.includes(phrase),
+  ).length;
+  const hedges = ["또한", "따라서", "그러나", "더불어", "특히", "예를 들어", "이러한", "다양한", "필요합니다", "중요합니다"].filter((phrase) => text.includes(phrase)).length;
+  const structured = listLines >= 2 || system >= 2 || (tidy && cv <= 0.42 && hedges >= 2);
+  const unnatural = rareCount >= 1 || system >= 1;
+  if (!structured && !unnatural) return null;
+  if (!tidy && !unnatural && listLines < 2) return null;
+  const strong = rareCount >= 1 || system >= 2 || listLines >= 2 || (tidy && cv <= 0.36);
+  return signal(
+    "rewrite",
+    "다듬은 메시지",
+    "금액이나 이름이 있어도 말투가 대화가 아니고, 문장이 체계적으로 다듬어져 있습니다. 카톡이나 문자를 AI로 고친 흔적으로 봅니다.",
+    "ai",
+    strong ? 0.84 : 0.7,
+    1.7,
+    "보통",
+  );
 }
 
 function polishSignal(text: string, pieces: string[], chars: number, concrete: number, spoken: boolean): Signal | null {

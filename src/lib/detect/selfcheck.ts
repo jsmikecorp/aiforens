@@ -29,6 +29,23 @@ export function runSelfCheck(): { ai: number; human: number; short: number; prov
       "하나는 가로형이고 하나는 세로형입니다. 오탈자가 있으면 그때 고치겠습니다.",
     ].join(" "),
   );
+  const chatAi = report(
+    [
+      "[김민수] [오후 3:12] 안녕하세요. 오늘 일정과 정산 금액을 정리해 드립니다.",
+      "[김민수] [오후 3:13] 오후 3시에 강남역에서 만나 30만 원을 정산하고자 합니다.",
+      "[김민수] [오후 3:13] 첫째, 입금 후 확인 메시지를 보내 주시기 바랍니다.",
+      "[김민수] [오후 3:14] 둘째, 일정 변경이 있으면 사전에 말씀해 주시면 도움이 될 것입니다.",
+      "[김민수] [오후 3:14] 정리하면, 위 내용대로 진행하는 것이 좋겠습니다.",
+    ].join("\n"),
+  );
+  const chatHuman = report(
+    [
+      "[민수] [오후 3:12] 야 오늘 3시에 강남역에서 보자",
+      "[민수] [오후 3:12] 나 30만원 갖고 갈게 ㅋㅋ",
+      "[민수] [오후 3:13] 밥은 네가 사라",
+      "[민수] [오후 3:13] ㅇㅋ? 늦지 마라 진짜",
+    ].join("\n"),
+  );
   const plain = report(
     [
       "인공지능은 현대 사회에서 중요한 역할을 하고 있습니다. 많은 사람들이 일상에서 이 기술을 활용하고 있습니다.",
@@ -51,6 +68,9 @@ export function runSelfCheck(): { ai: number; human: number; short: number; prov
   if (ya.signals.some((signal) => signal.id === "spoken")) fails.push("false 야");
   if (formal.score >= 68) fails.push(`formal human ${formal.score} ${formal.headline}`);
   if (formal.headline.includes("AI가 자주")) fails.push(`formal headline ${formal.headline}`);
+  if (chatAi.score < 68) fails.push(`chat ai ${chatAi.score} ${chatAi.headline}`);
+  if (!chatAi.signals.some((signal) => signal.id === "rewrite")) fails.push("chat ai missing rewrite");
+  if (chatHuman.score >= 68) fails.push(`chat human ${chatHuman.score} ${chatHuman.headline}`);
   if (plain.score < 68) fails.push(`plain ai ${plain.score} ${plain.headline}`);
   if (!plain.headline.includes("AI")) fails.push(`plain headline ${plain.headline}`);
   if (ai.spans.filter((span) => span.flagged).length < 1) fails.push("few highlights");
