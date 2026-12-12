@@ -166,7 +166,7 @@ export function Workbench() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-lg font-extrabold tracking-tight text-navy" translate="no">
-                  AIForens
+                  AI 판독기
                 </p>
                 <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-safe">
                   브라우저 안에서만 판독
@@ -190,7 +190,7 @@ export function Workbench() {
         <AdSlot place="top" />
         <section className="py-4 text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-            <span translate="no">AIForens</span> 무료 AI 글·문서·이미지 판독
+            <span translate="no">AI 판독기</span> 무료 AI 글·문서·이미지 판독
           </h1>
           <p className="mx-auto mt-2 max-w-3xl text-sm text-muted sm:text-base">
             댓글, 카카오톡, 채팅, PDF, 화면 캡처, 이미지가 AI로 만들어졌는지 이 브라우저에서 판독하고 판별합니다. 서버로 보내지 않고, 맞다 또는 틀리다로 확정하지 않습니다.

@@ -1,9 +1,9 @@
 export const SITE = {
-  name: "AIForens",
+  name: "AI 판독기",
   domain: "aiforens.com",
   origin: "https://aiforens.com",
   email: "jsmikecorp@gmail.com",
-  title: "AI 판독 · AI 판별 | AIForens 글·문서·이미지",
+  title: "AI 판독기",
   description: "AI 글, 댓글, 카톡, PDF, 이미지를 무료로 판독하고 판별합니다.",
   keywords: "AI 판독, AI 판별, AI 글 판독, AI 이미지 판별, AI 댓글 판독, 카카오톡 AI 판독",
   googleSiteVerification: "",

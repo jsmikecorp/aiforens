@@ -12,6 +12,8 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: SITE.title },
+      { name: "application-name", content: SITE.name },
+      { name: "apple-mobile-web-app-title", content: SITE.name },
       { name: "description", content: SITE.description },
       { property: "og:title", content: SITE.title },
       { property: "og:description", content: SITE.description },
@@ -34,7 +36,7 @@ export const Route = createRootRoute({
       { rel: "canonical", href: `${SITE.origin}/` },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ];
     if (SITE.adsenseClient.trim()) {

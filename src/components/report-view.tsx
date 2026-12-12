@@ -20,7 +20,7 @@ export function ReportView({ report }: { report: Report }) {
 
   async function copySummary() {
     const lines = [
-      `AIForens AI 판독 요약`,
+      `AI 판독기 판독 요약`,
       `${report.headline} · ${report.score}%`,
       report.detail,
       ...report.signals.map((signal) => `- ${signal.title}: ${signal.detail}`),
