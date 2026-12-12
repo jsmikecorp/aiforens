@@ -8,11 +8,21 @@ import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
   head: () => {
-    const meta: Array<{ charSet?: string; name?: string; content?: string; title?: string }> = [
+    const meta: Array<{ charSet?: string; name?: string; property?: string; content?: string; title?: string }> = [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: SITE.title },
       { name: "description", content: SITE.description },
+      { property: "og:title", content: SITE.title },
+      { property: "og:description", content: SITE.description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.origin}/` },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:image", content: `${SITE.origin}/og.jpg` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE.title },
+      { name: "twitter:description", content: SITE.description },
+      { name: "twitter:image", content: `${SITE.origin}/og.jpg` },
       { name: "keywords", content: SITE.keywords },
       { name: "author", content: SITE.name },
       { name: "robots", content: "index,follow,max-image-preview:large" },
