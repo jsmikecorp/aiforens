@@ -8,7 +8,7 @@ export const SITE = {
     "AI 글, 댓글, 카카오톡, PDF, 화면 캡처, 이미지를 무료로 판독하고 판별합니다. 브라우저 안에서만 처리하며 저장하지 않습니다. 모델 이름은 파일에 있을 때만 보여 줍니다.",
   keywords: "AI 판독, AI 판별, AI 글 판독, AI 이미지 판별, AI 댓글 판독, 카카오톡 AI 판독",
   googleSiteVerification: "",
-  naverSiteVerification: "",
+  naverSiteVerification: "a203969c24e00c51379a74e93bc4ad0511e9c0cd",
   adsenseClient: "ca-pub-6148439325789983",
   adsenseSlots: {
     top: "",
