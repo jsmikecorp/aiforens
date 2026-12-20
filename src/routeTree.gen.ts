@@ -10,18 +10,40 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdsDottxtRouteImport } from './routes/ads[.]txt'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesDetectAiKakaoCommentsRouteImport } from './routes/guides/detect-ai-kakao-comments'
+import { Route as GuidesHowToDetectAiTextRouteImport } from './routes/guides/how-to-detect-ai-text'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdsDottxtRoute = AdsDottxtRouteImport.update({
   id: '/ads.txt',
   path: '/ads.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -34,39 +56,122 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesDetectAiKakaoCommentsRoute =
+  GuidesDetectAiKakaoCommentsRouteImport.update({
+    id: '/guides/detect-ai-kakao-comments',
+    path: '/guides/detect-ai-kakao-comments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesHowToDetectAiTextRoute = GuidesHowToDetectAiTextRouteImport.update({
+  id: '/guides/how-to-detect-ai-text',
+  path: '/guides/how-to-detect-ai-text',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ads.txt': typeof AdsDottxtRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ads.txt': typeof AdsDottxtRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
+  '/guides': typeof GuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/ads.txt': typeof AdsDottxtRoute
+  '/contact': typeof ContactRoute
+  '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ads.txt' | '/robots.txt' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/ads.txt'
+    | '/contact'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/guides/detect-ai-kakao-comments'
+    | '/guides/how-to-detect-ai-text'
+    | '/guides/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ads.txt' | '/robots.txt' | '/sitemap.xml'
-  id: '__root__' | '/' | '/ads.txt' | '/robots.txt' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/about'
+    | '/ads.txt'
+    | '/contact'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/guides/detect-ai-kakao-comments'
+    | '/guides/how-to-detect-ai-text'
+    | '/guides'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/ads.txt'
+    | '/contact'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/guides/detect-ai-kakao-comments'
+    | '/guides/how-to-detect-ai-text'
+    | '/guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AdsDottxtRoute: typeof AdsDottxtRoute
+  ContactRoute: typeof ContactRoute
+  PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
+  GuidesDetectAiKakaoCommentsRoute: typeof GuidesDetectAiKakaoCommentsRoute
+  GuidesHowToDetectAiTextRoute: typeof GuidesHowToDetectAiTextRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,11 +183,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ads.txt': {
       id: '/ads.txt'
       path: '/ads.txt'
       fullPath: '/ads.txt'
       preLoaderRoute: typeof AdsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -99,14 +225,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/detect-ai-kakao-comments': {
+      id: '/guides/detect-ai-kakao-comments'
+      path: '/guides/detect-ai-kakao-comments'
+      fullPath: '/guides/detect-ai-kakao-comments'
+      preLoaderRoute: typeof GuidesDetectAiKakaoCommentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/how-to-detect-ai-text': {
+      id: '/guides/how-to-detect-ai-text'
+      path: '/guides/how-to-detect-ai-text'
+      fullPath: '/guides/how-to-detect-ai-text'
+      preLoaderRoute: typeof GuidesHowToDetectAiTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AdsDottxtRoute: AdsDottxtRoute,
+  ContactRoute: ContactRoute,
+  PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
+  GuidesDetectAiKakaoCommentsRoute: GuidesDetectAiKakaoCommentsRoute,
+  GuidesHowToDetectAiTextRoute: GuidesHowToDetectAiTextRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

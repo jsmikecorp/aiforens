@@ -1,11 +1,14 @@
 export const SITE = {
   name: "AI 판독기",
+  brand: "AIForens",
   domain: "aiforens.com",
   origin: "https://aiforens.com",
   email: "jsmikecorp@gmail.com",
-  title: "AI 판독기",
-  description: "AI 글, 댓글, 카톡, PDF, 이미지를 무료로 판독하고 판별합니다.",
-  keywords: "AI 판독, AI 판별, AI 글 판독, AI 이미지 판별, AI 댓글 판독, 카카오톡 AI 판독",
+  title: "AI 판독기 | AI 글·댓글·카톡·PDF·이미지 진위 판별 - AIForens",
+  description:
+    "AI가 쓴 글, 댓글, 카카오톡 대화, PDF·DOCX 문서, 화면 캡처, 이미지를 무료로 판독·판별합니다. 입력한 파일과 텍스트는 서버로 전송하지 않고 브라우저 안에서만 분석합니다.",
+  keywords:
+    "AI 판독기, AI 판독, AI 판별, AI 글 판별, AI 글 판독, 카톡 AI 판독, AI 댓글 판독, AI 이미지 판별, PDF AI 판독, AIForens",
   googleSiteVerification: "",
   naverSiteVerification: "a203969c24e00c51379a74e93bc4ad0511e9c0cd",
   adsenseClient: "ca-pub-6148439325789983",
@@ -23,6 +26,31 @@ export const SITE = {
 } as const;
 
 export type AdPlace = keyof typeof SITE.adsenseSlots;
+
+export const GUIDES = [
+  {
+    slug: "how-to-detect-ai-text",
+    to: "/guides/how-to-detect-ai-text" as const,
+    title: "AI 작성 글 판별하는 법: 핵심 언어 신호 6가지와 판독기의 한계",
+    shortTitle: "AI 작성 글 판별 핵심 신호와 한계",
+    description:
+      "AI가 생성한 한국어·영어 글에서 자주 나타나는 정형 표현, 문장 길이 균일성, 구조 반복 신호 6가지와 오탐을 피하기 위한 실전 판독 절차를 정리합니다.",
+    category: "텍스트 판독",
+    readTime: "약 5분",
+    publishedAt: "2026-12-21",
+  },
+  {
+    slug: "detect-ai-kakao-comments",
+    to: "/guides/detect-ai-kakao-comments" as const,
+    title: "카카오톡·커뮤니티 댓글 AI 작성·봇 판독 가이드: 대화 캡처 분석과 주의사항",
+    shortTitle: "카톡·커뮤니티 댓글 AI 작성·봇 판독 가이드",
+    description:
+      "카카오톡 대화 내보내기와 커뮤니티 댓글을 판독할 때 이름·시간·좋아요 노이즈를 제거하는 이유, 화면 캡처 OCR 활용법, 단문 판독 시 주의사항을 안내합니다.",
+    category: "대화 · 댓글 판독",
+    readTime: "약 5분",
+    publishedAt: "2026-12-21",
+  },
+] as const;
 
 export const FAQ = [
   {
@@ -54,7 +82,7 @@ export const FAQ = [
 export function publicOrigin(request: Request): string {
   const url = new URL(request.url);
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host).split(",")[0].trim();
-  const bare = host.replace(/:\d+$/, "");
+  const bare = host.replace(/:d+$/, "");
   if (bare === SITE.domain || bare === `www.${SITE.domain}`) return SITE.origin;
   const proto = (request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "")).split(",")[0].trim() || "https";
   return `${proto}://${host}`;

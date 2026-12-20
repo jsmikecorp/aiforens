@@ -1,4 +1,6 @@
-import { FAQ, SITE } from "@/lib/site";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { FAQ, GUIDES, SITE } from "@/lib/site";
 
 export function ReadingNotes() {
   return (
@@ -25,6 +27,43 @@ export function ReadingNotes() {
           <p className="text-sm text-muted">화면 캡처는 글자를 읽고, 사진과 그림은 파일 안의 생성 기록을 봅니다. 기록이 없으면 없다고만 말합니다.</p>
         </article>
       </div>
+
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-2xl font-extrabold text-navy">
+            <BookOpen className="size-5 text-accent" aria-hidden="true" />
+            AI 판독 실전 가이드
+          </h2>
+          <Link to="/guides" className="inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
+            전체 가이드 보기
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {GUIDES.map((guide) => (
+            <Link
+              key={guide.slug}
+              to={guide.to}
+              className="group flex flex-col justify-between rounded-xl border border-line bg-subtle p-4 transition-colors hover:border-accent/50 hover:bg-accent-soft/40"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-accent">
+                  <span>{guide.category}</span>
+                  <span>·</span>
+                  <span className="text-muted">{guide.readTime}</span>
+                </div>
+                <h3 className="font-bold text-navy group-hover:text-accent">{guide.shortTitle}</h3>
+                <p className="text-sm text-muted">{guide.description}</p>
+              </div>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-accent">
+                가이드 읽기
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       <div id="faq" className="space-y-3">
         <h2 className="text-2xl font-extrabold text-navy">자주 묻는 질문</h2>
         <div className="space-y-2">
@@ -47,11 +86,12 @@ export function structuredData() {
       {
         "@type": "WebApplication",
         name: SITE.name,
-        alternateName: ["AI 판독", "AI 판별", "AI 글 판독", "AI 이미지 판별"],
+        alternateName: ["AIForens", "AI 판독", "AI 판별", "AI 글 판별", "카톡 AI 판독", "AI 이미지 판별"],
         url: `${SITE.origin}/`,
         email: SITE.email,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Web",
+        browserRequirements: "Requires JavaScript. Runs locally in browser.",
         inLanguage: "ko",
         isAccessibleForFree: true,
         keywords: SITE.keywords,
@@ -60,7 +100,8 @@ export function structuredData() {
       },
       {
         "@type": "Organization",
-        name: SITE.name,
+        name: SITE.brand,
+        alternateName: SITE.name,
         url: `${SITE.origin}/`,
         email: SITE.email,
       },
