@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent } from "react";
-import { Camera, FileText, ImageIcon, ScanSearch } from "lucide-react";
+import { Camera, FileText, ImageIcon } from "lucide-react";
 import { AdSlot } from "@/components/ad-slot";
 import { ReadingNotes } from "@/components/reading-notes";
 import { ReportView } from "@/components/report-view";
 import { ScanStage } from "@/components/scan-stage";
+import { SiteFooter, SiteHeader } from "@/components/site-layout";
 import { inspectFile, type LoadedFile } from "@/lib/detect/browser";
 import { buildReport } from "@/lib/detect/report";
 import { SAMPLE_AI, SAMPLE_HUMAN } from "@/lib/detect/samples";
-import { SITE } from "@/lib/site";
 import type { Report } from "@/lib/detect/types";
 
 type Tab = "text" | "doc" | "ocr" | "image";
@@ -157,34 +157,7 @@ export function Workbench() {
 
   return (
     <div onPaste={onPaste}>
-      <header className="sticky top-0 z-20 border-b border-line bg-card/95 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="brand-mark grid size-10 shrink-0 place-items-center rounded-xl text-white">
-              <ScanSearch className="size-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="text-lg font-extrabold tracking-tight text-navy" translate="no">
-                  AI 판독기
-                </p>
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-safe">
-                  브라우저 안에서만 판독
-                </span>
-              </div>
-              <p className="text-xs text-muted">단정이 아닌, 문장과 파일 기록으로 하는 1차 판독</p>
-            </div>
-          </div>
-          <nav className="flex flex-wrap gap-2" aria-label="주요 메뉴">
-            <a href="#principles" className="rounded-xl border border-line-strong bg-card px-3 py-2 text-sm font-semibold">
-              판독 방법
-            </a>
-            <a href="#faq" className="rounded-xl border border-line-strong bg-card px-3 py-2 text-sm font-semibold">
-              자주 묻는 질문
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader isHome />
 
       <div className="mx-auto w-full max-w-6xl px-4 pb-10">
         <AdSlot place="top" />
@@ -321,16 +294,7 @@ export function Workbench() {
         {report ? <ReportView report={report} /> : null}
         <ReadingNotes />
         <AdSlot place="bottom" />
-        <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm text-muted">
-          <p>
-            <span translate="no">{SITE.domain}</span>
-            {" · "}
-            <a className="font-semibold text-ink underline" href={`mailto:${SITE.email}`} translate="no">
-              {SITE.email}
-            </a>
-          </p>
-          <p>결과는 1차 판독입니다. 학교 처벌이나 법적 판별의 증거가 아닙니다.</p>
-        </footer>
+        <SiteFooter />
       </div>
     </div>
   );
