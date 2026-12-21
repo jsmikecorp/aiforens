@@ -18,7 +18,9 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesDetectAiImagesRouteImport } from './routes/guides/detect-ai-images'
 import { Route as GuidesDetectAiKakaoCommentsRouteImport } from './routes/guides/detect-ai-kakao-comments'
+import { Route as GuidesDetectAiPdfAssignmentsRouteImport } from './routes/guides/detect-ai-pdf-assignments'
 import { Route as GuidesHowToDetectAiTextRouteImport } from './routes/guides/how-to-detect-ai-text'
 
 const IndexRoute = IndexRouteImport.update({
@@ -66,10 +68,21 @@ const GuidesIndexRoute = GuidesIndexRouteImport.update({
   path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesDetectAiImagesRoute = GuidesDetectAiImagesRouteImport.update({
+  id: '/guides/detect-ai-images',
+  path: '/guides/detect-ai-images',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesDetectAiKakaoCommentsRoute =
   GuidesDetectAiKakaoCommentsRouteImport.update({
     id: '/guides/detect-ai-kakao-comments',
     path: '/guides/detect-ai-kakao-comments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesDetectAiPdfAssignmentsRoute =
+  GuidesDetectAiPdfAssignmentsRouteImport.update({
+    id: '/guides/detect-ai-pdf-assignments',
+    path: '/guides/detect-ai-pdf-assignments',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesHowToDetectAiTextRoute = GuidesHowToDetectAiTextRouteImport.update({
@@ -87,7 +100,9 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
   '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -100,7 +115,9 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
   '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
   '/guides': typeof GuidesIndexRoute
 }
@@ -114,7 +131,9 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
+  '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
   '/guides/how-to-detect-ai-text': typeof GuidesHowToDetectAiTextRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -129,7 +148,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
+    | '/guides/detect-ai-pdf-assignments'
     | '/guides/how-to-detect-ai-text'
     | '/guides/'
   fileRoutesByTo: FileRoutesByTo
@@ -142,7 +163,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
+    | '/guides/detect-ai-pdf-assignments'
     | '/guides/how-to-detect-ai-text'
     | '/guides'
   id:
@@ -155,7 +178,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
+    | '/guides/detect-ai-pdf-assignments'
     | '/guides/how-to-detect-ai-text'
     | '/guides/'
   fileRoutesById: FileRoutesById
@@ -169,7 +194,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  GuidesDetectAiImagesRoute: typeof GuidesDetectAiImagesRoute
   GuidesDetectAiKakaoCommentsRoute: typeof GuidesDetectAiKakaoCommentsRoute
+  GuidesDetectAiPdfAssignmentsRoute: typeof GuidesDetectAiPdfAssignmentsRoute
   GuidesHowToDetectAiTextRoute: typeof GuidesHowToDetectAiTextRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -239,11 +266,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/detect-ai-images': {
+      id: '/guides/detect-ai-images'
+      path: '/guides/detect-ai-images'
+      fullPath: '/guides/detect-ai-images'
+      preLoaderRoute: typeof GuidesDetectAiImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/detect-ai-kakao-comments': {
       id: '/guides/detect-ai-kakao-comments'
       path: '/guides/detect-ai-kakao-comments'
       fullPath: '/guides/detect-ai-kakao-comments'
       preLoaderRoute: typeof GuidesDetectAiKakaoCommentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/detect-ai-pdf-assignments': {
+      id: '/guides/detect-ai-pdf-assignments'
+      path: '/guides/detect-ai-pdf-assignments'
+      fullPath: '/guides/detect-ai-pdf-assignments'
+      preLoaderRoute: typeof GuidesDetectAiPdfAssignmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/how-to-detect-ai-text': {
@@ -265,7 +306,9 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  GuidesDetectAiImagesRoute: GuidesDetectAiImagesRoute,
   GuidesDetectAiKakaoCommentsRoute: GuidesDetectAiKakaoCommentsRoute,
+  GuidesDetectAiPdfAssignmentsRoute: GuidesDetectAiPdfAssignmentsRoute,
   GuidesHowToDetectAiTextRoute: GuidesHowToDetectAiTextRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }
