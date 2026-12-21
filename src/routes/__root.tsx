@@ -28,6 +28,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "alternate", type: "application/rss+xml", href: "/rss.xml" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ];
     if (SITE.adsenseClient.trim()) {
