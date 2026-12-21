@@ -50,6 +50,28 @@ export const GUIDES = [
     readTime: "약 5분",
     publishedAt: "2026-12-21",
   },
+  {
+    slug: "detect-ai-images",
+    to: "/guides/detect-ai-images" as const,
+    title: "AI 생성 이미지·그림·화면 캡처 판별 가이드: 메타데이터와 시각 단서 7가지",
+    shortTitle: "AI 이미지·그림·화면 캡처 판별 가이드",
+    description:
+      "AI가 만든 사진·일러스트·화면 캡처를 판별할 때 EXIF·PNG 청크·C2PA 메타데이터 확인법과 배경·글자·조명 등 7가지 실전 체크리스트를 정리합니다.",
+    category: "이미지 · 캡처 판독",
+    readTime: "약 5분",
+    publishedAt: "2026-12-21",
+  },
+  {
+    slug: "detect-ai-pdf-assignments",
+    to: "/guides/detect-ai-pdf-assignments" as const,
+    title: "과제·자소서·PDF 보고서 AI 작성 여부 점검 가이드: 오탐 줄이는 실전 기준",
+    shortTitle: "과제·자소서·PDF AI 작성 여부 점검 가이드",
+    description:
+      "대학 과제, 자기소개서, PDF·DOCX 보고서의 AI 작성 여부를 점검할 때 확인해야 할 문서 속성, 문체 신호, 오탐 방지 기준을 안내합니다.",
+    category: "문서 · PDF 판독",
+    readTime: "약 5분",
+    publishedAt: "2026-12-21",
+  },
 ] as const;
 
 export const FAQ = [

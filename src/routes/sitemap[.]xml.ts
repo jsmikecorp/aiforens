@@ -6,6 +6,8 @@ const SITEMAP_URLS = [
   { path: "/guides", changefreq: "weekly", priority: "0.9", lastmod: "2026-12-21" },
   { path: "/guides/how-to-detect-ai-text", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-21" },
   { path: "/guides/detect-ai-kakao-comments", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-21" },
+  { path: "/guides/detect-ai-images", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-21" },
+  { path: "/guides/detect-ai-pdf-assignments", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-21" },
   { path: "/about", changefreq: "monthly", priority: "0.7", lastmod: "2026-12-21" },
   { path: "/privacy", changefreq: "yearly", priority: "0.5", lastmod: "2026-12-21" },
   { path: "/terms", changefreq: "yearly", priority: "0.5", lastmod: "2026-12-21" },
