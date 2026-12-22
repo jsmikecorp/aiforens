@@ -72,6 +72,17 @@ export const GUIDES = [
     readTime: "약 5분",
     publishedAt: "2026-12-21",
   },
+  {
+    slug: "before-you-use-ai-detector",
+    to: "/guides/before-you-use-ai-detector" as const,
+    title: "이 글, AI가 쓴 걸까? 판독 전에 알아야 할 것들",
+    shortTitle: "AI 판독 전에 알아야 할 것들",
+    description:
+      "AI 판독 도구를 직접 써 보니 점수보다 근거와 한계를 먼저 봐야 하더라고요. AI 글의 특징, 판독이 흔들리는 경우, 결과를 안전하게 쓰는 원칙을 정리했습니다.",
+    category: "텍스트 판독",
+    readTime: "약 5분",
+    publishedAt: "2026-12-22",
+  },
 ] as const;
 
 export const FAQ = [
