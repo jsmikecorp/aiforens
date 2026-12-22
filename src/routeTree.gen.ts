@@ -19,6 +19,7 @@ import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesBeforeYouUseAiDetectorRouteImport } from './routes/guides/before-you-use-ai-detector'
 import { Route as GuidesDetectAiImagesRouteImport } from './routes/guides/detect-ai-images'
 import { Route as GuidesDetectAiKakaoCommentsRouteImport } from './routes/guides/detect-ai-kakao-comments'
 import { Route as GuidesDetectAiPdfAssignmentsRouteImport } from './routes/guides/detect-ai-pdf-assignments'
@@ -74,6 +75,12 @@ const GuidesIndexRoute = GuidesIndexRouteImport.update({
   path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesBeforeYouUseAiDetectorRoute =
+  GuidesBeforeYouUseAiDetectorRouteImport.update({
+    id: '/guides/before-you-use-ai-detector',
+    path: '/guides/before-you-use-ai-detector',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesDetectAiImagesRoute = GuidesDetectAiImagesRouteImport.update({
   id: '/guides/detect-ai-images',
   path: '/guides/detect-ai-images',
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/before-you-use-ai-detector': typeof GuidesBeforeYouUseAiDetectorRoute
   '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
   '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
@@ -123,6 +131,7 @@ export interface FileRoutesByTo {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/before-you-use-ai-detector': typeof GuidesBeforeYouUseAiDetectorRoute
   '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
   '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
@@ -140,6 +149,7 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/guides/before-you-use-ai-detector': typeof GuidesBeforeYouUseAiDetectorRoute
   '/guides/detect-ai-images': typeof GuidesDetectAiImagesRoute
   '/guides/detect-ai-kakao-comments': typeof GuidesDetectAiKakaoCommentsRoute
   '/guides/detect-ai-pdf-assignments': typeof GuidesDetectAiPdfAssignmentsRoute
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/before-you-use-ai-detector'
     | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
     | '/guides/detect-ai-pdf-assignments'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/before-you-use-ai-detector'
     | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
     | '/guides/detect-ai-pdf-assignments'
@@ -190,6 +202,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/guides/before-you-use-ai-detector'
     | '/guides/detect-ai-images'
     | '/guides/detect-ai-kakao-comments'
     | '/guides/detect-ai-pdf-assignments'
@@ -207,6 +220,7 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  GuidesBeforeYouUseAiDetectorRoute: typeof GuidesBeforeYouUseAiDetectorRoute
   GuidesDetectAiImagesRoute: typeof GuidesDetectAiImagesRoute
   GuidesDetectAiKakaoCommentsRoute: typeof GuidesDetectAiKakaoCommentsRoute
   GuidesDetectAiPdfAssignmentsRoute: typeof GuidesDetectAiPdfAssignmentsRoute
@@ -286,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/before-you-use-ai-detector': {
+      id: '/guides/before-you-use-ai-detector'
+      path: '/guides/before-you-use-ai-detector'
+      fullPath: '/guides/before-you-use-ai-detector'
+      preLoaderRoute: typeof GuidesBeforeYouUseAiDetectorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/detect-ai-images': {
       id: '/guides/detect-ai-images'
       path: '/guides/detect-ai-images'
@@ -327,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  GuidesBeforeYouUseAiDetectorRoute: GuidesBeforeYouUseAiDetectorRoute,
   GuidesDetectAiImagesRoute: GuidesDetectAiImagesRoute,
   GuidesDetectAiKakaoCommentsRoute: GuidesDetectAiKakaoCommentsRoute,
   GuidesDetectAiPdfAssignmentsRoute: GuidesDetectAiPdfAssignmentsRoute,
